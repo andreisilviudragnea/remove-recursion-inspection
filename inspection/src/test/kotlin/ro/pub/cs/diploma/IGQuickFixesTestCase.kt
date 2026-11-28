@@ -1,5 +1,6 @@
 package ro.pub.cs.diploma
 
+import com.intellij.openapi.application.WriteAction
 import com.intellij.openapi.roots.LanguageLevelProjectExtension
 import com.intellij.pom.java.LanguageLevel
 import com.intellij.testFramework.LightProjectDescriptor
@@ -16,7 +17,7 @@ abstract class IGQuickFixesTestCase : LightJavaCodeInsightFixtureTestCase() {
     @Throws(Exception::class)
     override fun setUp() {
         super.setUp()
-        LanguageLevelProjectExtension.getInstance(project).languageLevel = LanguageLevel.JDK_1_8
+        WriteAction.run<Throwable> { LanguageLevelProjectExtension.getInstance(project).languageLevel = LanguageLevel.JDK_1_8 }
     }
 
     override fun getTestDataPath(): String = "src/test/resources/testdata"

@@ -18,7 +18,7 @@ class DefaultLightProjectDescriptor : LightProjectDescriptor() {
     override fun getSdk() =
         JavaSdk.getInstance().createJdk(
             "java 1.8",
-            "/Library/Java/JavaVirtualMachines/jdk1.8.0_241.jdk/Contents/Home",
+            System.getProperty("java.home"),
             false,
         )
 
