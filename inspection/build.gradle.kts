@@ -1,29 +1,57 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    kotlin("jvm") version "2.1.21"
-    id("org.jetbrains.intellij") version "1.17.4"
+    kotlin("jvm") version "2.4.21"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
 }
 
 group = "io.dragnea"
 version = "0.3.0"
 
-intellij {
-    version.set("IC-2023.1.1")
+repositories {
+    mavenCentral()
 
-    plugins.set(listOf("java"))
-
-    updateSinceUntilBuild.set(false)
+    intellijPlatform {
+        defaultRepositories()
+    }
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
+dependencies {
+    intellijPlatform {
+        intellijIdea("2025.3.6.3")
+        bundledPlugins("com.intellij.java")
+        testFramework(TestFrameworkType.Platform)
+        testFramework(TestFrameworkType.Plugin.Java)
+    }
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.opentest4j:opentest4j:1.3.0")
+}
+
+intellijPlatform {
+    pluginConfiguration {
+        ideaVersion {
+            sinceBuild = "253"
+            untilBuild = provider { null }
+        }
+    }
+
+    signing {
+        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
+        privateKey = providers.environmentVariable("PRIVATE_KEY")
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+    }
+
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
+    }
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_17
+        apiVersion = KotlinVersion.KOTLIN_2_2
         allWarningsAsErrors = true
     }
 }
@@ -32,20 +60,4 @@ tasks {
     runIde {
         maxHeapSize = "4G"
     }
-    signPlugin {
-        certificateChain.set(System.getenv("CERTIFICATE_CHAIN"))
-        privateKey.set(System.getenv("PRIVATE_KEY"))
-        password.set(System.getenv("PRIVATE_KEY_PASSWORD"))
-    }
-    publishPlugin {
-        token.set(System.getenv("PUBLISH_TOKEN"))
-    }
-}
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    implementation(kotlin("stdlib-jdk8"))
 }

@@ -1,5 +1,6 @@
 package ro.pub.cs.diploma
 
+import com.intellij.codeInspection.LocalQuickFix
 import com.intellij.codeInspection.ProblemDescriptor
 import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiMethod
@@ -7,7 +8,6 @@ import com.intellij.psi.PsiMethodCallExpression
 import com.intellij.psi.PsiModifier
 import com.siyeh.ig.BaseInspection
 import com.siyeh.ig.BaseInspectionVisitor
-import com.siyeh.ig.InspectionGadgetsFix
 import com.siyeh.ig.performance.TailRecursionInspection
 
 /**
@@ -18,18 +18,22 @@ class RemoveRecursionInspection : BaseInspection() {
 
     override fun buildErrorString(vararg infos: Any): String = RemoveRecursionBundle.message("remove.recursion.problem.descriptor")
 
-    override fun buildFix(vararg infos: Any): InspectionGadgetsFix? {
+    override fun buildFix(vararg infos: Any): LocalQuickFix? {
         val containingMethod = infos[0] as PsiMethod
         return if (!mayBeReplacedByIterativeMethod(containingMethod)) {
             null
         } else {
-            object : InspectionGadgetsFix() {
+            object : LocalQuickFix {
                 override fun getFamilyName(): String = RemoveRecursionBundle.message("remove.recursion.replace.quickfix")
 
-                public override fun doFix(
+                override fun applyFix(
                     project: Project,
                     descriptor: ProblemDescriptor,
                 ) {
+                    if (descriptor.psiElement?.isValid != true) {
+                        return
+                    }
+
                     val method = descriptor.psiElement.getContainingMethod() ?: return
                     createIterativeBody(4, method, NameManager(method)).take(9).toList()
                 }

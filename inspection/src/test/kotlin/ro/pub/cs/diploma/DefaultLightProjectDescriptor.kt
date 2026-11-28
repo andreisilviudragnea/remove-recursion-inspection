@@ -1,7 +1,7 @@
 package ro.pub.cs.diploma
 
+import com.intellij.openapi.module.JavaModuleType
 import com.intellij.openapi.module.Module
-import com.intellij.openapi.module.ModuleTypeId
 import com.intellij.openapi.projectRoots.JavaSdk
 import com.intellij.openapi.roots.ContentEntry
 import com.intellij.openapi.roots.LanguageLevelModuleExtension
@@ -13,7 +13,7 @@ import com.intellij.testFramework.LightProjectDescriptor
  * @see com.intellij.testFramework.fixtures.DefaultLightProjectDescriptor
  */
 class DefaultLightProjectDescriptor : LightProjectDescriptor() {
-    override fun getModuleTypeId() = ModuleTypeId.JAVA_MODULE
+    override fun getModuleTypeId(): String = JavaModuleType.getModuleType().id
 
     override fun getSdk() =
         JavaSdk.getInstance().createJdk(

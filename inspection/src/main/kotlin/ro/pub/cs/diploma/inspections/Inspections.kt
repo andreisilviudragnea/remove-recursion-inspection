@@ -1,11 +1,11 @@
 package ro.pub.cs.diploma.inspections
 
+import com.intellij.codeInspection.LocalQuickFix
 import com.intellij.codeInspection.ProblemDescriptor
 import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiMethod
 import com.siyeh.ig.BaseInspection
 import com.siyeh.ig.BaseInspectionVisitor
-import com.siyeh.ig.InspectionGadgetsFix
 import org.jetbrains.annotations.Nls
 import ro.pub.cs.diploma.NameManager
 import ro.pub.cs.diploma.RemoveRecursionBundle
@@ -30,12 +30,16 @@ abstract class DummyInspection : BaseInspection() {
             }
         }
 
-    override fun buildFix(vararg infos: Any): InspectionGadgetsFix? {
-        return object : InspectionGadgetsFix() {
-            override fun doFix(
+    override fun buildFix(vararg infos: Any): LocalQuickFix? {
+        return object : LocalQuickFix {
+            override fun applyFix(
                 project: Project,
                 descriptor: ProblemDescriptor,
             ) {
+                if (descriptor.psiElement?.isValid != true) {
+                    return
+                }
+
                 val method = descriptor.psiElement.getContainingMethod() ?: return
                 createIterativeBody(13 - steps, method, NameManager(method)).take(steps).toList()
             }
@@ -55,12 +59,16 @@ class ExtractRecursiveCallsToStatementsInspection : DummyInspection() {
     override val key get() = "extract.recursive.calls.to.statements"
     override val steps get() = 4
 
-    override fun buildFix(vararg infos: Any): InspectionGadgetsFix? {
-        return object : InspectionGadgetsFix() {
-            override fun doFix(
+    override fun buildFix(vararg infos: Any): LocalQuickFix? {
+        return object : LocalQuickFix {
+            override fun applyFix(
                 project: Project,
                 descriptor: ProblemDescriptor,
             ) {
+                if (descriptor.psiElement?.isValid != true) {
+                    return
+                }
+
                 val method = descriptor.psiElement.getContainingMethod() ?: return
                 extractRecursiveCallsToStatements(method)
             }
