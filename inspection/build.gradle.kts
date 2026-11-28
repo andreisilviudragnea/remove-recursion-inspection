@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     kotlin("jvm") version "2.1.21"
     id("org.jetbrains.intellij") version "1.17.4"
@@ -19,19 +21,14 @@ java {
     sourceCompatibility = JavaVersion.VERSION_17
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_17
+        allWarningsAsErrors = true
+    }
+}
+
 tasks {
-    compileKotlin {
-        kotlinOptions {
-            jvmTarget = "17"
-            allWarningsAsErrors = true
-        }
-    }
-    compileTestKotlin {
-        kotlinOptions {
-            jvmTarget = "17"
-            allWarningsAsErrors = true
-        }
-    }
     runIde {
         maxHeapSize = "4G"
     }
