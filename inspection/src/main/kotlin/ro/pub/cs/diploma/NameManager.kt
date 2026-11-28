@@ -4,7 +4,9 @@ import com.intellij.psi.PsiMethod
 import com.intellij.psi.codeStyle.JavaCodeStyleManager
 import java.util.Locale
 
-class NameManager(private val method: PsiMethod) {
+class NameManager(
+    private val method: PsiMethod,
+) {
     private val styleManager: JavaCodeStyleManager = method.getStyleManager()
 
     private fun getName(baseName: String): String = styleManager.suggestUniqueVariableName(baseName, method, true)

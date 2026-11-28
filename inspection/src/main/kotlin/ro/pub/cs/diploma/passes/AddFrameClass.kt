@@ -60,8 +60,7 @@ fun addFrameClass(
             styleManager.shortenClassReferences(
                 factory.createFieldFromText("private ${it.value.type.canonicalText} ${it.key};", null),
             )
-        }
-        .forEach { frameClass.add(it) }
+        }.forEach { frameClass.add(it) }
     frameClass.add(factory.createField(nameManager.blockFieldName, PsiTypes.intType()))
 
     // Create constructor

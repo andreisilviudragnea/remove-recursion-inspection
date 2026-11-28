@@ -5,7 +5,10 @@ import com.intellij.psi.PsiElementFactory
 import ro.pub.cs.diploma.NameManager
 import ro.pub.cs.diploma.statement
 
-class InlineVisitor(private val factory: PsiElementFactory, nameManager: NameManager) : Visitor {
+class InlineVisitor(
+    private val factory: PsiElementFactory,
+    nameManager: NameManager,
+) : Visitor {
     private val blockSet: String = "${nameManager.frameVarName}.${nameManager.blockFieldName} = "
     val block: PsiCodeBlock = factory.createCodeBlock()
     private var currentBlock: PsiCodeBlock = block

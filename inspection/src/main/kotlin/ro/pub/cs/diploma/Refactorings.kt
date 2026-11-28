@@ -47,14 +47,24 @@ fun replaceForEachLoopWithIteratorForLoop(
     @NonNls val newStatement = StringBuilder()
     newStatement.append("for(").append(variableType.canonicalText).append(' ')
     val iterator = method.getStyleManager().suggestUniqueVariableName("iterator", method, true)
-    newStatement.append(iterator).append("=").append(iteratorCall.text).append(';')
+    newStatement
+        .append(iterator)
+        .append("=")
+        .append(iteratorCall.text)
+        .append(';')
     newStatement.append(iterator).append(".hasNext();) {")
     if (JavaCodeStyleSettings.getInstance(statement.project).GENERATE_FINAL_LOCALS) {
         newStatement.append("final ")
     }
     val iterationParameter = statement.iterationParameter
     val typeText = iterationParameter.type.canonicalText
-    newStatement.append(typeText).append(' ').append(iterationParameter.name).append(" = ").append(iterator).append(".next();")
+    newStatement
+        .append(typeText)
+        .append(' ')
+        .append(iterationParameter.name)
+        .append(" = ")
+        .append(iterator)
+        .append(".next();")
     val body = statement.body ?: return
     if (body is PsiBlockStatement) {
         val block = body.codeBlock

@@ -5,7 +5,9 @@ import com.intellij.psi.PsiExpression
 import com.intellij.psi.PsiReturnStatement
 import com.intellij.psi.PsiStatement
 
-class Block(val id: Int) : Statement {
+class Block(
+    val id: Int,
+) : Statement {
     private val myStatements = ArrayList<Statement>()
     private val myInBlocks = ArrayList<Ref<Block>>()
     private val myOutBlocks = ArrayList<Ref<Block>>()
@@ -96,7 +98,8 @@ class Block(val id: Int) : Statement {
         val strings = ArrayList<String>()
         if (myStatements.size > 0) {
             myStatements.subList(0, myStatements.size - 1).mapTo(strings) {
-                (it as WrapperStatement).statement.text
+                (it as WrapperStatement)
+                    .statement.text
                     .replace("{", "\\{")
                     .replace("}", "\\}")
                     .replace("<", "\\<")

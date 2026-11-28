@@ -15,8 +15,8 @@ import ro.pub.cs.diploma.containsInScopeRecursiveCallsTo
 import ro.pub.cs.diploma.getFactory
 import ro.pub.cs.diploma.statement
 
-private fun PsiDeclarationStatement.getAssignments(frameVarName: String): List<String> {
-    return declaredElements
+private fun PsiDeclarationStatement.getAssignments(frameVarName: String): List<String> =
+    declaredElements
         .filterIsInstance(PsiLocalVariable::class.java)
         .filter { it.hasInitializer() }
         .map {
@@ -25,7 +25,6 @@ private fun PsiDeclarationStatement.getAssignments(frameVarName: String): List<S
                 it.type,
             ).text}"
         }
-}
 
 fun replaceDeclarationsHavingInitializersWithAssignments(
     method: PsiMethod,

@@ -22,14 +22,13 @@ abstract class DummyInspection : BaseInspection() {
 
     override fun buildErrorString(vararg infos: Any) = RemoveRecursionBundle.message(key)
 
-    override fun buildVisitor(): BaseInspectionVisitor {
-        return object : BaseInspectionVisitor() {
+    override fun buildVisitor(): BaseInspectionVisitor =
+        object : BaseInspectionVisitor() {
             override fun visitMethod(method: PsiMethod) {
                 super.visitMethod(method)
                 registerMethodError(method)
             }
         }
-    }
 
     override fun buildFix(vararg infos: Any): InspectionGadgetsFix? {
         return object : InspectionGadgetsFix() {
